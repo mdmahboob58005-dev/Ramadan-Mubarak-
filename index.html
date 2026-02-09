@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramzan Mubarak Wish</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #004d40;
+            --accent-color: #ffd700;
+            --text-color: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh; /* Changed to min-height for mobile */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 85%;
+            max-width: 400px;
+            margin: 20px;
+        }
+
+        .moon-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--accent-color));
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            margin: 10px 0;
+            color: var(--accent-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        p.quote {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Input Styles */
+        input[type="text"] {
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-create {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            display: inline-block; /* Changed for <a> tag */
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+        
+        .btn-new {
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            margin-top: 10px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .generated-name {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 15px 0;
+            text-transform: capitalize;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="moon-icon">🌙</div>
+        <h1>Ramzan Mubarak</h1>
+        
+        <div id="maker-section">
+            <p class="quote">Apna naam likhein aur doston ko wish bhejein.</p>
+            <input type="text" id="userName" placeholder="Apna naam likhein..." maxlength="25">
+            <button class="btn btn-create" onclick="createCard()">Wish Taiyaar Karein</button>
+        </div>
+
+        <div id="card-section" class="hidden">
+            <p>Special Wish from:</p>
+            <div class="generated-name" id="displayName"></div>
+            <p class="quote">"Allah aapki ibadat qubool kare aur aapke ghar mein barkat laye."</p>
+            
+            <a href="#" id="waLink" class="btn btn-whatsapp" target="_blank">WhatsApp Par Share Karein</a>
+            <button class="btn btn-new" onclick="location.href = window.location.pathname">Apna Naam Likhein</button>
+        </div>
+    </div>
+
+    <script>
+        // Page Load hone par check karein ki kya URL mein koi naam hai?
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('n'); // 'n' parameter check karega
+
+            if (nameFromUrl) {
+                // Agar URL mein naam hai (matlab kisi ne link bheja hai)
+                showCard(decodeURIComponent(nameFromUrl));
+                // Button text change karein receiver ke liye
+                document.getElementById('waLink').innerText = "Mujhe bhi wish banana hai";
+                document.getElementById('waLink').href = window.location.pathname; // Wapas home page par bheje
+            }
+        };
+
+        function createCard() {
+            var name = document.getElementById('userName').value;
+            if (name.trim() === "") {
+                alert("Please apna naam likhein!");
+                return;
+            }
+            
+            // Card show karein
+            showCard(name);
+            
+            // WhatsApp Link Generate Karein
+            // Yeh link current website ka URL + ?n=Name banayega
+            var currentUrl = window.location.origin + window.location.pathname;
+            var finalLink = currentUrl + "?n=" + encodeURIComponent(name);
+            
+            var message = `🌙 *Ramzan Mubarak!* 🌙\n\n${name} ne aapko special wish bheji hai. Niche link par click karke dekhein:\n${finalLink}`;
+            
+            var whatsappUrl = "https://wa.me/?text=" + encodeURIComponent(message);
+            document.getElementById('waLink').href = whatsappUrl;
+            document.getElementById('waLink').innerText = "WhatsApp Par Share Karein";
+        }
+
+        function showCard(name) {
+            document.getElementById('maker-section').classList.add('hidden');
+            document.getElementById('card-section').classList.remove('hidden');
+            document.getElementById('displayName').innerText = name;
+        }
+    </script>
+</body>
+</html>
